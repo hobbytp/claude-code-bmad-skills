@@ -302,8 +302,38 @@ function Install-Templates {
     }
 }
 
+function Install-Commands {
+    Write-Progress -Activity "Installing BMAD Method v6" -Status "Installing workflow commands..." -PercentComplete 80
+    Write-Info "Installing workflow commands..."
+
+    try {
+        # Install workflow commands to Claude commands directory
+        $CommandsPath = Join-PathCompat $ScriptDir "bmad-v6" "commands"
+        $CommandsDestPath = Join-PathCompat $ClaudeDir "commands" "bmad"
+        Write-Verbose "Commands source: $CommandsPath"
+        Write-Verbose "Commands destination: $CommandsDestPath"
+
+        # Create commands directory if it doesn't exist
+        if (-not (Test-Path $CommandsDestPath)) {
+            New-Item -ItemType Directory -Force -Path $CommandsDestPath -ErrorAction Stop | Out-Null
+            Write-Verbose "Created commands directory: $CommandsDestPath"
+        }
+
+        if (Test-Path $CommandsPath) {
+            Copy-Item -Path (Join-Path $CommandsPath "*") -Destination $CommandsDestPath -Force -ErrorAction Stop
+            Write-Success "Workflow commands installed"
+            Write-Verbose "Commands copied to: $CommandsDestPath"
+        } else {
+            Write-Warning "Commands not found at $CommandsPath"
+        }
+    }
+    catch {
+        Write-Error "Failed to install commands: $_" -ErrorAction Stop
+    }
+}
+
 function Install-Utils {
-    Write-Progress -Activity "Installing BMAD Method v6" -Status "Installing utility helpers..." -PercentComplete 80
+    Write-Progress -Activity "Installing BMAD Method v6" -Status "Installing utility helpers..." -PercentComplete 90
     Write-Info "Installing utility helpers..."
 
     try {
@@ -441,6 +471,7 @@ function Main {
         Install-Skills
         Install-Config
         Install-Templates
+        Install-Commands
         Install-Utils
 
         # Verify

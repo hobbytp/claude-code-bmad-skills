@@ -69,3 +69,12 @@ PERSONA-REFACTOR-COMPLETE.md
 PHASES-6-8-COMPLETE.md
 PHASE-*-COMPLETE.md
 reference/
+
+# Claude Code local directories
+.claude/
+.serena/
+
+# Local project documentation
+CLAUDE.md
+bmad/
+docs/

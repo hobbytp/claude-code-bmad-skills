@@ -113,6 +113,20 @@ install_templates() {
     fi
 }
 
+install_commands() {
+    log_info "Installing workflow commands..."
+
+    # Create commands directory
+    mkdir -p "${CLAUDE_DIR}/commands/bmad"
+
+    # Install all command files
+    if [ -d "${SCRIPT_DIR}/bmad-v6/commands" ]; then
+        cp "${SCRIPT_DIR}/bmad-v6/commands"/* \
+           "${CLAUDE_DIR}/commands/bmad/" 2>/dev/null || true
+        log_success "Workflow commands installed"
+    fi
+}
+
 install_utils() {
     log_info "Installing utility helpers..."
 
@@ -222,6 +236,7 @@ main() {
     install_skills
     install_config
     install_templates
+    install_commands
     install_utils
 
     # Verify
